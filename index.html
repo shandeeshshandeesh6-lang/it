@@ -16,8 +16,46 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #0b1020;
+    background: #080d1b;
     color: white;
+    overflow-x: hidden;
+}
+
+:root {
+    --cyan: #00e5ff;
+    --blue: #3478ff;
+    --card: #141e35;
+}
+
+/* PARTICLES */
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.particles span {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--cyan);
+    animation: particle 9s linear infinite;
+}
+
+.particles span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particles span:nth-child(2) { left: 25%; animation-delay: 2s; }
+.particles span:nth-child(3) { left: 45%; animation-delay: 4s; }
+.particles span:nth-child(4) { left: 65%; animation-delay: 1s; }
+.particles span:nth-child(5) { left: 85%; animation-delay: 3s; }
+
+@keyframes particle {
+    0% { transform: translateY(110vh); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
 }
 
 /* NAVBAR */
@@ -29,25 +67,29 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(11,16,32,0.95);
+    background: rgba(8,13,27,.9);
+    backdrop-filter: blur(15px);
     z-index: 1000;
+    border-bottom: 1px solid rgba(0,229,255,.15);
 }
 
 .logo {
-    color: #00e5ff;
-    font-size: 25px;
+    color: var(--cyan);
+    font-size: 26px;
     font-weight: bold;
+    text-shadow: 0 0 15px var(--cyan);
 }
 
 nav a {
     color: white;
     text-decoration: none;
     margin-left: 25px;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 nav a:hover {
-    color: #00e5ff;
+    color: var(--cyan);
+    text-shadow: 0 0 12px var(--cyan);
 }
 
 /* HERO */
@@ -58,16 +100,41 @@ nav a:hover {
     justify-content: center;
     text-align: center;
     padding: 120px 20px 60px;
-    background: radial-gradient(circle, #192b53, #0b1020 70%);
+    background:
+    radial-gradient(ellipse at 50% 45%,
+    #19365e 0%, #101a35 45%, #080d1b 80%);
+    background-size: 200% 200%;
+    animation: gradientMove 8s ease infinite alternate;
+}
+
+@keyframes gradientMove {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+}
+
+.hero-content {
+    animation: enter 1.2s ease both;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .hero h1 {
-    font-size: 55px;
+    font-size: clamp(36px, 6vw, 65px);
     margin-bottom: 20px;
 }
 
 .hero h1 span {
-    color: #00e5ff;
+    color: var(--cyan);
+    text-shadow: 0 0 25px rgba(0,229,255,.5);
 }
 
 .hero p {
@@ -76,21 +143,36 @@ nav a:hover {
     line-height: 1.8;
 }
 
+.typing {
+    color: var(--cyan);
+    font-weight: bold;
+    border-right: 3px solid var(--cyan);
+    padding-right: 5px;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* BUTTON */
 .btn {
     display: inline-block;
     margin-top: 30px;
-    padding: 14px 30px;
-    background: #00e5ff;
+    padding: 15px 32px;
+    background: var(--cyan);
     color: #08111f;
     text-decoration: none;
-    border-radius: 30px;
+    border-radius: 35px;
     font-weight: bold;
-    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(0,229,255,.4);
+    transition: .4s;
 }
 
 .btn:hover {
+    transform: translateY(-6px) scale(1.05);
     background: white;
-    transform: translateY(-5px);
+    box-shadow: 0 0 30px var(--cyan);
 }
 
 /* COMMON SECTION */
@@ -100,9 +182,22 @@ section {
 
 .title {
     text-align: center;
-    font-size: 35px;
+    font-size: 36px;
     margin-bottom: 45px;
-    color: #00e5ff;
+    color: var(--cyan);
+    text-shadow: 0 0 15px rgba(0,229,255,.3);
+}
+
+/* SCROLL REVEAL */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* ABOUT */
@@ -122,22 +217,34 @@ section {
 .skills-container {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 20px;
+    gap: 22px;
 }
 
 .skill {
-    padding: 25px;
+    padding: 30px 20px;
     text-align: center;
-    background: #17213a;
+    background: var(--card);
     border: 1px solid #263b62;
-    border-radius: 15px;
-    transition: 0.3s;
+    border-radius: 16px;
+    font-weight: bold;
+    transition: .4s;
+    animation: float 4s ease-in-out infinite;
+}
+
+.skill:nth-child(even) {
+    animation-delay: 1s;
 }
 
 .skill:hover {
-    transform: translateY(-8px);
-    border-color: #00e5ff;
-    color: #00e5ff;
+    color: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 25px rgba(0,229,255,.25);
+    transform: translateY(-10px);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
 }
 
 /* PROJECTS */
@@ -148,20 +255,21 @@ section {
 }
 
 .project {
-    background: #17213a;
-    padding: 30px;
-    border-radius: 15px;
-    transition: 0.3s;
+    background: var(--card);
+    padding: 32px;
+    border-radius: 16px;
     border: 1px solid #263b62;
+    transition: .4s;
 }
 
 .project:hover {
-    transform: translateY(-10px);
-    border-color: #00e5ff;
+    transform: translateY(-12px);
+    border-color: var(--cyan);
+    box-shadow: 0 12px 30px rgba(0,229,255,.2);
 }
 
 .project h3 {
-    color: #00e5ff;
+    color: var(--cyan);
     margin-bottom: 15px;
 }
 
@@ -174,15 +282,26 @@ section {
 .education-box {
     max-width: 700px;
     margin: auto;
-    padding: 30px;
-    background: #17213a;
-    border-left: 4px solid #00e5ff;
-    border-radius: 10px;
+    padding: 35px;
+    background: var(--card);
+    border-left: 4px solid var(--cyan);
+    border-radius: 12px;
+    transition: .4s;
+}
+
+.education-box:hover {
+    box-shadow: 0 0 25px rgba(0,229,255,.2);
+    transform: translateY(-5px);
 }
 
 .education-box h3 {
-    color: #00e5ff;
-    margin-bottom: 12px;
+    color: var(--cyan);
+    margin-bottom: 15px;
+}
+
+.education-box p {
+    color: #c4cce0;
+    line-height: 1.8;
 }
 
 /* CONTACT */
@@ -192,26 +311,53 @@ section {
 
 .contact p {
     color: #c4cce0;
-    margin: 15px;
+    margin: 18px;
 }
 
 /* FOOTER */
 footer {
     text-align: center;
-    padding: 25px;
-    background: #060a14;
+    padding: 28px;
+    background: #050914;
     color: #9ca9c4;
+    border-top: 1px solid #1d3450;
 }
 
-/* MOBILE RESPONSIVE */
-@media(max-width: 700px) {
+/* TOP BUTTON */
+.top-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background: var(--cyan);
+    color: #08111f;
+    font-size: 23px;
+    cursor: pointer;
+    box-shadow: 0 0 15px var(--cyan);
+    display: none;
+    z-index: 999;
+}
+
+/* MOBILE */
+@media(max-width:700px) {
     header {
         flex-direction: column;
         gap: 15px;
+        padding: 15px 5%;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
     }
 
     nav a {
-        margin: 8px;
+        margin: 0;
         font-size: 13px;
     }
 
@@ -222,11 +368,38 @@ footer {
     section {
         padding: 80px 7%;
     }
+
+    .title {
+        font-size: 29px;
+    }
+}
+
+/* REDUCED MOTION */
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 </style>
 </head>
 
 <body>
+
+<!-- BACKGROUND PARTICLES -->
+<div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
 
 <!-- NAVBAR -->
 <header>
@@ -237,26 +410,27 @@ footer {
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
     </nav>
 </header>
 
 <!-- HOME -->
 <section class="hero" id="home">
-    <div>
+    <div class="hero-content">
         <h1>Hello, I'm <span>SHANDEESH</span></h1>
 
         <p>
             B.Tech Information Technology Student<br>
-            Aspiring Web Developer | Creative Thinker
+            Aspiring <span class="typing" id="typing"></span>
         </p>
 
-        <a href="#about" class="btn">Explore My Website</a>
+        <a href="#about" class="btn">Explore My Website →</a>
     </div>
 </section>
 
 <!-- ABOUT -->
-<section class="about" id="about">
+<section class="about reveal" id="about">
     <h2 class="title">About Me</h2>
 
     <p>
@@ -272,29 +446,27 @@ footer {
 </section>
 
 <!-- SKILLS -->
-<section id="skills">
+<section id="skills" class="reveal">
     <h2 class="title">My Skills</h2>
 
     <div class="skills-container">
-
-        <div class="skill">HTML</div>
-        <div class="skill">CSS</div>
-        <div class="skill">JavaScript</div>
-        <div class="skill">Python</div>
-        <div class="skill">Java</div>
-        <div class="skill">MySQL</div>
-
+        <div class="skill">💻 HTML</div>
+        <div class="skill">🎨 CSS</div>
+        <div class="skill">⚡ JavaScript</div>
+        <div class="skill">🐍 Python</div>
+        <div class="skill">☕ Java</div>
+        <div class="skill">🗄️ MySQL</div>
     </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
+<section id="projects" class="reveal">
     <h2 class="title">My Projects</h2>
 
     <div class="projects-container">
 
         <div class="project">
-            <h3>Personal Portfolio</h3>
+            <h3>🌐 Personal Portfolio</h3>
             <p>
                 A responsive personal website
                 created using HTML and CSS.
@@ -302,7 +474,7 @@ footer {
         </div>
 
         <div class="project">
-            <h3>Student Management</h3>
+            <h3>📚 Student Management</h3>
             <p>
                 A student information management
                 project using programming concepts.
@@ -310,7 +482,7 @@ footer {
         </div>
 
         <div class="project">
-            <h3>Web Design</h3>
+            <h3>✨ Web Design</h3>
             <p>
                 A creative web page design with
                 modern layouts and animations.
@@ -321,11 +493,11 @@ footer {
 </section>
 
 <!-- EDUCATION -->
-<section id="education">
+<section id="education" class="reveal">
     <h2 class="title">Education</h2>
 
     <div class="education-box">
-        <h3>Bachelor of Technology</h3>
+        <h3>🎓 Bachelor of Technology</h3>
         <p>Information Technology (B.Tech - IT)</p>
         <p>College Student</p>
         <p>Learning Programming and Web Development</p>
@@ -333,23 +505,97 @@ footer {
 </section>
 
 <!-- CONTACT -->
-<section class="contact" id="contact">
+<section class="contact reveal" id="contact">
     <h2 class="title">Contact Me</h2>
 
     <p>Have a project idea? Let's connect!</p>
 
     <p>Email:shandeeshshandeesh6@gmail.com</p>
 
-    <a href="mailto:shandeeshshandeesh6@gmail" class="btn">
-        Send Me an Email
+    <a href="shandeeshshandeesh6@gmail.com" class="btn">
+        Send Me an Email ✉
     </a>
 </section>
 
 <!-- FOOTER -->
 <footer>
-    <p>© 2026 My Portfolio | Designed with HTML & CSS</p>
-    <p>Thank you for visiting my website!</p>
+    <p>© 2026 My Portfolio | Designed with HTML, CSS & JavaScript</p>
+    <p>Thank you for visiting my website! 💙</p>
 </footer>
+
+<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+
+<script>
+// TYPING ANIMATION
+const words = [
+    "Web Developer",
+    "Programmer",
+    "Creative Thinker",
+    "Software Developer"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+    const element = document.getElementById("typing");
+    const currentWord = words[wordIndex];
+
+    if (!deleting) {
+        element.textContent = currentWord.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === currentWord.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1300);
+            return;
+        }
+    } else {
+        element.textContent = currentWord.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 55 : 100);
+}
+
+typeEffect();
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+    observer.observe(section);
+});
+
+// BACK TO TOP
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+    topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+topBtn.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+</script>
 
 </body>
 </html>
+
+
