@@ -1,32 +1,356 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Webpage</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio | Developer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+}
+
+/* NAVBAR */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11,16,32,0.95);
+    z-index: 1000;
+}
+
+.logo {
+    color: #00e5ff;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00e5ff;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+    background: radial-gradient(circle, #192b53, #0b1020 70%);
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #00e5ff;
+}
+
+.hero p {
+    color: #c4cce0;
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 30px;
+    background: #00e5ff;
+    color: #08111f;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-5px);
+}
+
+/* COMMON SECTION */
+section {
+    padding: 100px 10%;
+}
+
+.title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 45px;
+    color: #00e5ff;
+}
+
+/* ABOUT */
+.about {
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #c4cce0;
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* SKILLS */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.skill {
+    padding: 25px;
+    text-align: center;
+    background: #17213a;
+    border: 1px solid #263b62;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    transform: translateY(-8px);
+    border-color: #00e5ff;
+    color: #00e5ff;
+}
+
+/* PROJECTS */
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.project {
+    background: #17213a;
+    padding: 30px;
+    border-radius: 15px;
+    transition: 0.3s;
+    border: 1px solid #263b62;
+}
+
+.project:hover {
+    transform: translateY(-10px);
+    border-color: #00e5ff;
+}
+
+.project h3 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.project p {
+    color: #c4cce0;
+    line-height: 1.7;
+}
+
+/* EDUCATION */
+.education-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    background: #17213a;
+    border-left: 4px solid #00e5ff;
+    border-radius: 10px;
+}
+
+.education-box h3 {
+    color: #00e5ff;
+    margin-bottom: 12px;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    color: #c4cce0;
+    margin: 15px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #060a14;
+    color: #9ca9c4;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 8px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    section {
+        padding: 80px 7%;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <h1>Welcome to My Website!</h1>
+<!-- NAVBAR -->
+<header>
+    <div class="logo">MyPortfolio.</div>
 
-    <h2>About Me</h2>
-    <p>Hello! My name is Student.</p>
-    <p>This is my first HTML webpage.</p>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
 
-    <h2>My Favourite Website</h2>
-    <a href="https://www.google.com">Visit Google</a>
+<!-- HOME -->
+<section class="hero" id="home">
+    <div>
+        <h1>Hello, I'm <span>Your Name</span></h1>
 
-    <h2>My Favourite Image i liked</h2>
-    <img src="https://via.placeholder.com/200"
-         alt="Sample Image">
+        <p>
+            B.Tech Information Technology Student<br>
+            Aspiring Web Developer | Creative Thinker
+        </p>
 
-    <h2>My Hobbies</h2>
-    <ul>
-        <li>Reading</li>
-        <li>Playing</li>
-        <li>Music</li>
-    </ul>
+        <a href="#about" class="btn">Explore My Website</a>
+    </div>
+</section>
 
-    <button>Click Me</button>
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2 class="title">About Me</h2>
+
+    <p>
+        Welcome to my personal portfolio website!
+        I am an Information Technology student who
+        loves learning new technologies and creating
+        innovative websites.
+
+        My goal is to improve my programming skills,
+        explore new ideas and become a successful
+        software developer.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="title">My Skills</h2>
+
+    <div class="skills-container">
+
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">Java</div>
+        <div class="skill">MySQL</div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="title">My Projects</h2>
+
+    <div class="projects-container">
+
+        <div class="project">
+            <h3>Personal Portfolio</h3>
+            <p>
+                A responsive personal website
+                created using HTML and CSS.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>Student Management</h3>
+            <p>
+                A student information management
+                project using programming concepts.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>Web Design</h3>
+            <p>
+                A creative web page design with
+                modern layouts and animations.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 class="title">Education</h2>
+
+    <div class="education-box">
+        <h3>Bachelor of Technology</h3>
+        <p>Information Technology (B.Tech - IT)</p>
+        <p>College Student</p>
+        <p>Learning Programming and Web Development</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2 class="title">Contact Me</h2>
+
+    <p>Have a project idea? Let's connect!</p>
+
+    <p>Email: yourmail@example.com</p>
+
+    <a href="mailto:yourmail@example.com" class="btn">
+        Send Me an Email
+    </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 My Portfolio | Designed with HTML & CSS</p>
+    <p>Thank you for visiting my website!</p>
+</footer>
 
 </body>
 </html>
+
