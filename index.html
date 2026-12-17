@@ -14,6 +14,12 @@
     scroll-behavior: smooth;
 }
 
+:root {
+    --cyan: #00e5ff;
+    --blue: #3478ff;
+    --card: #141e35;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #080d1b;
@@ -21,41 +27,20 @@ body {
     overflow-x: hidden;
 }
 
-:root {
-    --cyan: #00e5ff;
-    --blue: #3478ff;
-    --card: #141e35;
-}
-
-/* PARTICLES */
-.particles {
+/* 3D SPACE CANVAS */
+#spaceCanvas {
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
     pointer-events: none;
-    overflow: hidden;
-    z-index: -1;
 }
 
-.particles span {
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    background: var(--cyan);
-    border-radius: 50%;
-    box-shadow: 0 0 15px var(--cyan);
-    animation: particle 9s linear infinite;
-}
-
-.particles span:nth-child(1) { left: 10%; animation-delay: 0s; }
-.particles span:nth-child(2) { left: 25%; animation-delay: 2s; }
-.particles span:nth-child(3) { left: 45%; animation-delay: 4s; }
-.particles span:nth-child(4) { left: 65%; animation-delay: 1s; }
-.particles span:nth-child(5) { left: 85%; animation-delay: 3s; }
-
-@keyframes particle {
-    0% { transform: translateY(110vh); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateY(-10vh); opacity: 0; }
+/* CONTENT LAYERS */
+header, section, footer {
+    position: relative;
+    z-index: 1;
 }
 
 /* NAVBAR */
@@ -67,7 +52,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(8,13,27,.9);
+    background: rgba(8,13,27,.85);
     backdrop-filter: blur(15px);
     z-index: 1000;
     border-bottom: 1px solid rgba(0,229,255,.15);
@@ -83,7 +68,7 @@ header {
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 25px;
+    margin-left: 20px;
     transition: .3s;
 }
 
@@ -100,19 +85,17 @@ nav a:hover {
     justify-content: center;
     text-align: center;
     padding: 120px 20px 60px;
-    background:
-    radial-gradient(ellipse at 50% 45%,
-    #19365e 0%, #101a35 45%, #080d1b 80%);
-    background-size: 200% 200%;
-    animation: gradientMove 8s ease infinite alternate;
-}
-
-@keyframes gradientMove {
-    from { background-position: 0% 0%; }
-    to { background-position: 100% 100%; }
+    background: radial-gradient(
+        ellipse at center,
+        rgba(25,54,94,.45),
+        transparent 70%
+    );
+    overflow: hidden;
 }
 
 .hero-content {
+    position: relative;
+    z-index: 2;
     animation: enter 1.2s ease both;
 }
 
@@ -134,7 +117,7 @@ nav a:hover {
 
 .hero h1 span {
     color: var(--cyan);
-    text-shadow: 0 0 25px rgba(0,229,255,.5);
+    text-shadow: 0 0 25px rgba(0,229,255,.6);
 }
 
 .hero p {
@@ -153,6 +136,36 @@ nav a:hover {
 
 @keyframes blink {
     50% { border-color: transparent; }
+}
+
+/* FLOATING ORB */
+.orb {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #b5faff,
+        #00aaff 25%,
+        #173f9b 60%,
+        transparent 75%
+    );
+    filter: drop-shadow(0 0 35px #008cff);
+    opacity: .35;
+    top: 17%;
+    right: 8%;
+    animation: orbFloat 7s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes orbFloat {
+    0%,100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-35px) rotate(15deg);
+    }
 }
 
 /* BUTTON */
@@ -216,14 +229,16 @@ section {
 /* SKILLS */
 .skills-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit, minmax(150px, 1fr)
+    );
     gap: 22px;
 }
 
 .skill {
     padding: 30px 20px;
     text-align: center;
-    background: var(--card);
+    background: rgba(20,30,53,.85);
     border: 1px solid #263b62;
     border-radius: 16px;
     font-weight: bold;
@@ -238,8 +253,8 @@ section {
 .skill:hover {
     color: var(--cyan);
     border-color: var(--cyan);
-    box-shadow: 0 0 25px rgba(0,229,255,.25);
-    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(0,229,255,.3);
+    transform: translateY(-10px) scale(1.05);
 }
 
 @keyframes float {
@@ -250,22 +265,25 @@ section {
 /* PROJECTS */
 .projects-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(
+        auto-fit, minmax(230px, 1fr)
+    );
     gap: 25px;
 }
 
 .project {
-    background: var(--card);
+    background: rgba(20,30,53,.88);
     padding: 32px;
     border-radius: 16px;
     border: 1px solid #263b62;
     transition: .4s;
+    transform-style: preserve-3d;
 }
 
 .project:hover {
-    transform: translateY(-12px);
+    transform: translateY(-12px) rotateX(4deg);
     border-color: var(--cyan);
-    box-shadow: 0 12px 30px rgba(0,229,255,.2);
+    box-shadow: 0 12px 30px rgba(0,229,255,.25);
 }
 
 .project h3 {
@@ -283,7 +301,7 @@ section {
     max-width: 700px;
     margin: auto;
     padding: 35px;
-    background: var(--card);
+    background: rgba(20,30,53,.9);
     border-left: 4px solid var(--cyan);
     border-radius: 12px;
     transition: .4s;
@@ -318,7 +336,7 @@ section {
 footer {
     text-align: center;
     padding: 28px;
-    background: #050914;
+    background: rgba(5,9,20,.95);
     color: #9ca9c4;
     border-top: 1px solid #1d3450;
 }
@@ -365,6 +383,13 @@ footer {
         font-size: 36px;
     }
 
+    .orb {
+        width: 140px;
+        height: 140px;
+        right: -20px;
+        top: 20%;
+    }
+
     section {
         padding: 80px 7%;
     }
@@ -392,14 +417,8 @@ footer {
 
 <body>
 
-<!-- BACKGROUND PARTICLES -->
-<div class="particles">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-</div>
+<!-- 3D SPACE BACKGROUND -->
+<canvas id="spaceCanvas"></canvas>
 
 <!-- NAVBAR -->
 <header>
@@ -417,6 +436,9 @@ footer {
 
 <!-- HOME -->
 <section class="hero" id="home">
+
+    <div class="orb"></div>
+
     <div class="hero-content">
         <h1>Hello, I'm <span>SHANDEESH</span></h1>
 
@@ -425,7 +447,9 @@ footer {
             Aspiring <span class="typing" id="typing"></span>
         </p>
 
-        <a href="#about" class="btn">Explore My Website →</a>
+        <a href="#about" class="btn">
+            Explore My Website →
+        </a>
     </div>
 </section>
 
@@ -512,7 +536,7 @@ footer {
 
     <p>Email:shandeeshshandeesh6@gmail.com</p>
 
-    <a href="shandeeshshandeesh6@gmail.com" class="btn">
+    <a href="mailto:shandeeshshandeesh6@gmail.com" class="btn">
         Send Me an Email ✉
     </a>
 </section>
@@ -523,10 +547,119 @@ footer {
     <p>Thank you for visiting my website! 💙</p>
 </footer>
 
-<button class="top-btn" id="topBtn" aria-label="Back to top">↑</button>
+<button class="top-btn" id="topBtn"
+        aria-label="Back to top">↑</button>
 
 <script>
-// TYPING ANIMATION
+
+/* =================================
+   3D SPACE BACKGROUND
+================================= */
+
+const canvas = document.getElementById("spaceCanvas");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let width, height;
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+
+const reducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = Array.from({ length: 180 }, () => ({
+        x: (Math.random() - 0.5) * width,
+        y: (Math.random() - 0.5) * height,
+        z: Math.random() * width,
+        speed: 0.5 + Math.random() * 1.5
+    }));
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+window.addEventListener("mousemove", (e) => {
+    targetX = (e.clientX / width - 0.5) * 35;
+    targetY = (e.clientY / height - 0.5) * 35;
+});
+
+function animateSpace() {
+    ctx.clearRect(0, 0, width, height);
+
+    mouseX += (targetX - mouseX) * 0.04;
+    mouseY += (targetY - mouseY) * 0.04;
+
+    const cx = width / 2;
+    const cy = height / 2;
+
+    stars.forEach(star => {
+
+        if (!reducedMotion) {
+            star.z -= star.speed;
+        }
+
+        if (star.z <= 1) {
+            star.z = width;
+            star.x = (Math.random() - 0.5) * width;
+            star.y = (Math.random() - 0.5) * height;
+        }
+
+        const scale = 250 / star.z;
+
+        const x = cx + star.x * scale
+                    + mouseX * (1 - scale);
+
+        const y = cy + star.y * scale
+                    + mouseY * (1 - scale);
+
+        const size = Math.max(
+            0.5,
+            (1 - star.z / width) * 3
+        );
+
+        if (
+            x >= 0 && x <= width &&
+            y >= 0 && y <= height
+        ) {
+            ctx.beginPath();
+
+            ctx.arc(x, y, size, 0, Math.PI * 2);
+
+            ctx.fillStyle =
+                `rgba(100,220,255,${1 - star.z / width})`;
+
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = "#00e5ff";
+
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+        }
+    });
+
+    requestAnimationFrame(animateSpace);
+}
+
+resizeCanvas();
+animateSpace();
+
+
+/* =================================
+   TYPING ANIMATION
+================================= */
+
 const words = [
     "Web Developer",
     "Programmer",
@@ -539,11 +672,15 @@ let charIndex = 0;
 let deleting = false;
 
 function typeEffect() {
+
     const element = document.getElementById("typing");
     const currentWord = words[wordIndex];
 
     if (!deleting) {
-        element.textContent = currentWord.substring(0, charIndex + 1);
+
+        element.textContent =
+            currentWord.substring(0, charIndex + 1);
+
         charIndex++;
 
         if (charIndex === currentWord.length) {
@@ -551,8 +688,12 @@ function typeEffect() {
             setTimeout(typeEffect, 1300);
             return;
         }
+
     } else {
-        element.textContent = currentWord.substring(0, charIndex - 1);
+
+        element.textContent =
+            currentWord.substring(0, charIndex - 1);
+
         charIndex--;
 
         if (charIndex === 0) {
@@ -564,38 +705,62 @@ function typeEffect() {
     setTimeout(typeEffect, deleting ? 55 : 100);
 }
 
-typeEffect();
+if (reducedMotion) {
+    document.getElementById("typing").textContent =
+        "Web Developer";
+} else {
+    typeEffect();
+}
 
-// SCROLL REVEAL
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-            observer.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12 });
+
+/* =================================
+   SCROLL REVEAL
+================================= */
+
+const observer = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    },
+    { threshold: 0.12 }
+);
 
 document.querySelectorAll(".reveal").forEach(section => {
     observer.observe(section);
 });
 
-// BACK TO TOP
+
+/* =================================
+   BACK TO TOP
+================================= */
+
 const topBtn = document.getElementById("topBtn");
 
 window.addEventListener("scroll", () => {
-    topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+
+    topBtn.style.display =
+        window.scrollY > 300 ? "block" : "none";
+
 });
 
 topBtn.addEventListener("click", () => {
+
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+
 });
+
 </script>
 
 </body>
 </html>
-
-
